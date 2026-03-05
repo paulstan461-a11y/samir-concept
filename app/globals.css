@@ -1,0 +1,247 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Sharingan-inspired dark theme - always dark */
+  --background: oklch(0.08 0.01 260);
+  --foreground: oklch(0.95 0.01 80);
+  --card: oklch(0.12 0.015 260);
+  --card-foreground: oklch(0.95 0.01 80);
+  --popover: oklch(0.12 0.015 260);
+  --popover-foreground: oklch(0.95 0.01 80);
+  --primary: oklch(0.55 0.25 25);
+  --primary-foreground: oklch(0.98 0 0);
+  --secondary: oklch(0.15 0.02 260);
+  --secondary-foreground: oklch(0.9 0.01 80);
+  --muted: oklch(0.18 0.02 260);
+  --muted-foreground: oklch(0.65 0.02 260);
+  --accent: oklch(0.6 0.18 230);
+  --accent-foreground: oklch(0.98 0 0);
+  --destructive: oklch(0.55 0.25 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.22 0.03 260);
+  --input: oklch(0.18 0.02 260);
+  --ring: oklch(0.55 0.25 25);
+  --chart-1: oklch(0.55 0.25 25);
+  --chart-2: oklch(0.6 0.18 230);
+  --chart-3: oklch(0.7 0.15 190);
+  --chart-4: oklch(0.5 0.2 300);
+  --chart-5: oklch(0.8 0.15 80);
+  --radius: 0.5rem;
+
+  /* Custom anime palette */
+  --sharingan-red: oklch(0.55 0.25 25);
+  --sharingan-glow: oklch(0.65 0.3 25);
+  --chidori-blue: oklch(0.6 0.18 230);
+  --chidori-glow: oklch(0.7 0.22 230);
+  /* Coral blue - warm blue accent for mobile-friendly contrast */
+  --coral-blue: oklch(0.68 0.14 215);
+  --coral-blue-glow: oklch(0.75 0.18 215);
+  --coral-blue-muted: oklch(0.55 0.1 215);
+  --neon-purple: oklch(0.5 0.2 300);
+  --dark-void: oklch(0.06 0.01 260);
+  --smoke-gray: oklch(0.35 0.02 260);
+
+  /* Mobile-first: safe area insets for notched devices */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  /* Minimum touch target for accessibility (44px) */
+  --touch-target: 44px;
+}
+
+@theme inline {
+  --font-sans: 'Bebas Neue', 'Geist', sans-serif;
+  --font-mono: 'Geist Mono', monospace;
+  --font-serif: 'Orbitron', 'Geist', sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-sharingan: var(--sharingan-red);
+  --color-sharingan-glow: var(--sharingan-glow);
+  --color-chidori: var(--chidori-blue);
+  --color-chidori-glow: var(--chidori-glow);
+  --color-coral: var(--coral-blue);
+  --color-coral-glow: var(--coral-blue-glow);
+  --color-coral-muted: var(--coral-blue-muted);
+  --color-neon-purple: var(--neon-purple);
+  --color-void: var(--dark-void);
+  --color-smoke: var(--smoke-gray);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Sharingan spin animation */
+@keyframes sharingan-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes sharingan-pulse {
+  0%, 100% { 
+    filter: drop-shadow(0 0 8px var(--sharingan-red)) drop-shadow(0 0 20px var(--sharingan-red));
+    opacity: 1;
+  }
+  50% { 
+    filter: drop-shadow(0 0 20px var(--sharingan-glow)) drop-shadow(0 0 40px var(--sharingan-glow));
+    opacity: 0.85;
+  }
+}
+
+@keyframes lightning-flicker {
+  0%, 100% { opacity: 1; }
+  10% { opacity: 0.3; }
+  20% { opacity: 0.8; }
+  30% { opacity: 0.4; }
+  40% { opacity: 1; }
+  50% { opacity: 0.6; }
+  60% { opacity: 1; }
+  70% { opacity: 0.3; }
+  80% { opacity: 0.9; }
+  90% { opacity: 0.5; }
+}
+
+@keyframes energy-pulse {
+  0% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.5); opacity: 0; }
+  100% { transform: scale(1); opacity: 0.5; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes glitch {
+  0% { transform: translate(0); }
+  20% { transform: translate(-2px, 2px); }
+  40% { transform: translate(-2px, -2px); }
+  60% { transform: translate(2px, 2px); }
+  80% { transform: translate(2px, -2px); }
+  100% { transform: translate(0); }
+}
+
+@keyframes text-reveal {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes border-glow {
+  0%, 100% { border-color: var(--sharingan-red); box-shadow: 0 0 10px var(--sharingan-red); }
+  33% { border-color: var(--coral-blue); box-shadow: 0 0 10px var(--coral-blue); }
+  66% { border-color: var(--chidori-blue); box-shadow: 0 0 10px var(--chidori-blue); }
+}
+
+/* Coral-blue shimmer - premium accent for highlights */
+@keyframes coral-shimmer {
+  0%, 100% { opacity: 0.6; filter: brightness(1); }
+  50% { opacity: 1; filter: brightness(1.2); }
+}
+
+/* Mobile: respect reduced motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .animate-sharingan-spin,
+  .animate-sharingan-pulse,
+  .animate-lightning,
+  .animate-energy-pulse,
+  .animate-float,
+  .animate-glitch,
+  .animate-border-glow {
+    animation: none !important;
+  }
+}
+
+.animate-sharingan-spin {
+  animation: sharingan-spin 8s linear infinite;
+}
+
+.animate-sharingan-pulse {
+  animation: sharingan-pulse 3s ease-in-out infinite;
+}
+
+.animate-lightning {
+  animation: lightning-flicker 0.5s ease-in-out infinite;
+}
+
+.animate-energy-pulse {
+  animation: energy-pulse 2s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-glitch {
+  animation: glitch 0.3s ease-in-out infinite;
+}
+
+.animate-border-glow {
+  animation: border-glow 3s ease-in-out infinite;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--dark-void);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--sharingan-red);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--coral-blue);
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Selection color - coral-blue for softer mobile highlight */
+::selection {
+  background: var(--coral-blue);
+  color: white;
+}
+
+/* Mobile-first: ensure touch targets (min 44px) for tap areas */
